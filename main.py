@@ -19,6 +19,7 @@ if _frontend_url:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -44,7 +45,7 @@ def create_report_endpoint(body: CreateReportRequest):
     )
     return CreateReportResponse(
         reportId=report_id,
-        reportUrl=f"http://localhost:3000/report/{report_id}",
+        reportUrl=f"{_frontend_url or 'http://localhost:3000'}/report/{report_id}",
         customerName=body.customerName,
         contractId=body.contractId,
     )
